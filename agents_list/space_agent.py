@@ -19,8 +19,8 @@ space_agent = Agent(
     ),
     tools=[
         space_assistant_tools["web_search"],
-        space_assistant_tools["file_search"]
-    ],
+        space_assistant_tools["file_search"],
+    ] + ([space_assistant_tools["tavily_web_search"]] if "tavily_web_search" in space_assistant_tools else []),
     input_guardrails=[military_guardrail],
     handoffs=[calculator_agent],
     model_settings=ModelSettings(temperature=0),
